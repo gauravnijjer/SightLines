@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>SightLines remote</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: 'DM Mono'; font-weight: 300; src: url('lib/fonts/dm-mono-latin-300-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'DM Mono'; font-weight: 400; src: url('lib/fonts/dm-mono-latin-400-normal.woff2') format('woff2'); }
+  :root { --bg: #0a0a0a; --card: #141414; --line: #262626; --dim: #8a8a8a; --text: #e8e8e8; --hi: #ffffff; --ok: #5fd38a; --warn: #e8b84a; --bad: #ef5d5d; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: 'DM Mono', ui-monospace, monospace; font-size: 15px; }
+  body { padding: 0 0 calc(40px + env(safe-area-inset-bottom)); }
+  button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+
+  header { position: sticky; top: 0; z-index: 5; background: rgba(10,10,10,0.96); border-bottom: 1px solid var(--line);
+           padding: calc(10px + env(safe-area-inset-top)) 16px 10px; }
+  .top { display: flex; align-items: center; gap: 10px; }
+  .top h1 { font-size: 15px; font-weight: 400; margin: 0; letter-spacing: 0.06em; flex: 1; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bad); flex: none; }
+  .dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); }
+  #line { color: var(--dim); font-size: 12px; margin-top: 4px; line-height: 1.5; min-height: 18px; }
+  #saying { color: var(--text); font-size: 12px; opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  main { padding: 6px 12px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin: 10px 0; }
+  summary { list-style: none; padding: 14px 16px; cursor: pointer; letter-spacing: 0.04em; display: flex; justify-content: space-between; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--dim); }
+  details[open] > summary::after { content: '–'; }
+  .body { padding: 0 14px 14px; }
+  .sub { color: var(--dim); font-size: 12px; margin: 14px 0 6px; letter-spacing: 0.04em; }
+  .note { color: var(--dim); font-size: 12px; line-height: 1.6; margin: 6px 0; white-space: pre-line; }
+
+  .views { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .views button { background: #0d0d0d; border: 1px solid var(--line); border-radius: 10px; padding: 10px 4px; min-height: 58px; }
+  .views button b { display: block; font-weight: 400; font-size: 16px; color: var(--hi); }
+  .views button span { display: block; font-size: 10px; color: var(--dim); margin-top: 2px; }
+  .views button.on { background: var(--hi); border-color: var(--hi); }
+  .views button.on b, .views button.on span { color: #000; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: #0d0d0d; border: 1px solid var(--line); border-radius: 999px; padding: 10px 14px; }
+  .chip.on { background: var(--hi); color: #000; border-color: var(--hi); }
+
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .seg button { flex: 1; background: #0d0d0d; border: 0; border-right: 1px solid var(--line); padding: 11px 4px; font-size: 13px; }
+  .seg button:last-child { border-right: 0; }
+  .seg button.on { background: var(--hi); color: #000; }
+
+  .row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid #1c1c1c; }
+  .row:first-child { border-top: 0; }
+  .row label { flex: 1; font-size: 13px; color: #cfcfcf; }
+  .row .val { min-width: 46px; text-align: right; color: var(--dim); font-size: 12px; }
+  .row.range { flex-wrap: wrap; }
+  .row.range label { flex: 1 1 60%; }
+  .row.range .ctl { display: flex; align-items: center; gap: 6px; flex: 1 1 100%; }
+  .row.range input { flex: 1; }
+  .step { width: 38px; height: 38px; border-radius: 10px; background: #0d0d0d; border: 1px solid var(--line); flex: none; }
+  input[type=range] { -webkit-appearance: none; appearance: none; height: 38px; background: transparent; }
+  input[type=range]::-webkit-slider-runnable-track { height: 4px; background: #333; border-radius: 2px; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--hi); margin-top: -11px; }
+  input[type=range]::-moz-range-track { height: 4px; background: #333; border-radius: 2px; }
+  input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--hi); border: 0; }
+  .switch { position: relative; width: 52px; height: 30px; flex: none; }
+  .switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .switch i { position: absolute; inset: 0; background: #2a2a2a; border-radius: 999px; transition: background 0.15s; }
+  .switch i::after { content: ''; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #bbb; transition: transform 0.15s; }
+  .switch input:checked + i { background: var(--hi); }
+  .switch input:checked + i::after { transform: translateX(22px); background: #000; }
+  select, input[type=text] { background: #0d0d0d; border: 1px solid var(--line); border-radius: 8px; padding: 9px; max-width: 55%; }
+  input[type=color] { width: 52px; height: 36px; border: 1px solid var(--line); border-radius: 8px; background: #0d0d0d; padding: 2px; }
+
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .btn { background: #0d0d0d; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .btn:active, .views button:active, .chip:active, .pad button:active, .step:active { transform: scale(0.97); }
+  .btn.danger { border-color: #5a2626; color: #ff9b9b; }
+  .btn.armed { background: var(--bad); color: #000; border-color: var(--bad); }
+
+  .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 300px; margin: 6px auto; }
+  .pad button { height: 64px; border-radius: 14px; background: #0d0d0d; border: 1px solid var(--line); font-size: 22px; }
+  .pad button.small { font-size: 13px; }
+  .grid9 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 260px; }
+  .grid9 button { height: 44px; border-radius: 8px; background: #0d0d0d; border: 1px solid var(--line); font-size: 12px; color: var(--dim); }
+  .readout { text-align: center; color: var(--dim); font-size: 12px; margin-top: 4px; }
+
+  #gate { position: fixed; inset: 0; background: var(--bg); z-index: 20; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  #gate.hidden { display: none; }
+  #gate .box { width: 100%; max-width: 320px; text-align: center; }
+  #gate h1 { font-weight: 400; font-size: 18px; letter-spacing: 0.08em; margin: 0 0 6px; }
+  #gate p { color: var(--dim); font-size: 13px; line-height: 1.6; }
+  #gate input { width: 100%; text-align: center; font-size: 28px; letter-spacing: 0.3em; padding: 12px; background: #0d0d0d; border: 1px solid var(--line); border-radius: 12px; margin: 14px 0 10px; color: var(--hi); }
+  #gate button { width: 100%; padding: 14px; border-radius: 12px; background: var(--hi); color: #000; border: 0; letter-spacing: 0.06em; }
+  #gate .err { color: var(--bad); min-height: 20px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="box">
+    <h1>SIGHTLINES</h1>
+    <p>Phone remote. Enter the PIN from REMOTE-PIN.txt in the SightLines folder on the Mac.</p>
+    <input id="pin" inputmode="numeric" autocomplete="off" placeholder="PIN">
+    <div class="err" id="gate-err"></div>
+    <button id="gate-go">OPEN</button>
+  </div>
+</div>
+
+<header>
+  <div class="top"><div class="dot" id="dot"></div><h1>SIGHTLINES REMOTE</h1></div>
+  <div id="line">connecting…</div>
+  <div id="saying"></div>
+</header>
+
+<main id="main"></main>
+
+<script>
+// ============================================================
+// SightLines phone remote. Talks only to the server on the Mac, over the local Wi-Fi or router.
+// Every change is sent at once; the wall picks it up within half a second.
+// ============================================================
+const $ = (sel, el = document) => el.querySelector(sel);
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const k in attrs) {
+    if (k === 'class') e.className = attrs[k];
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]);
+    else if (k === 'text') e.textContent = attrs[k];
+    else e.setAttribute(k, attrs[k]);
+  }
+  for (const k of kids) if (k != null) e.append(k);
+  return e;
+};
+
+let PIN = '';
+try { PIN = localStorage.getItem('sightlines-remote-pin') || ''; } catch (e) {}
+let config = null, schema = null, state = null, schemaSig = '';
+const binds = {};             // key -> functions that show the latest value
+const touched = {};           // key -> when this phone last changed it, so the poll does not undo a slide
+let pending = [], sending = false;
+
+// ---------------------------------------------------------- talking to the Mac
+function send(cmd) {
+  if (cmd.set) {
+    pending = pending.filter(c => c.set !== cmd.set);
+    touched[cmd.set] = Date.now();
+    if (config) config[cmd.set] = cmd.value;
+    show(cmd.set);
+  }
+  pending.push(cmd);
+  flush();
+}
+function flush() {
+  if (sending || !pending.length) return;
+  const cmds = pending; pending = []; sending = true;
+  fetch('api/cmd', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin: PIN, cmds }) })
+    .then(r => { if (r.status === 403) askPin('That PIN did not match.'); })
+    .catch(() => setLink('bad', 'cannot reach the Mac. Is this phone on the SightLines Wi-Fi?'))
+    .finally(() => { sending = false; if (pending.length) setTimeout(flush, 60); });
+}
+const set = (key, value) => send({ set: key, value });
+
+function poll() {
+  if (!PIN) return;
+  fetch('api/state?pin=' + encodeURIComponent(PIN))
+    .then(r => { if (r.status === 403) { askPin('That PIN did not match.'); throw 0; } return r.json(); })
+    .then(d => {
+      $('#gate').classList.add('hidden');
+      state = d.state;
+      if (d.config) {
+        const now = Date.now();
+        if (!config) config = {};
+        for (const k in d.config) if (!(touched[k] && now - touched[k] < 1500) && !pending.some(c => c.set === k)) config[k] = d.config[k];
+      }
+      const sig = JSON.stringify(d.schema || null);
+      if (d.schema && sig !== schemaSig) { schemaSig = sig; schema = d.schema; build(); }
+      else if (!$('#main').childElementCount && config) build();
+      showAll();
+      if (d.age == null) setLink('warn', 'the Mac is on, and the wall has not opened yet');
+      else if (d.age > 4000) setLink('warn', `the wall has not answered for ${Math.round(d.age / 1000)} seconds`);
+      else {
+        const s = state || {};
+        const bits = [`${(s.view || '').toUpperCase()} ${s.viewName || ''}`, `${s.people || 0} ${s.people === 1 ? 'person' : 'people'}`];
+        if (s.rotateIn != null) bits.push(`next in ${s.rotateIn}s`);
+        if (s.crowd) bits.push('crowd: brightness only');
+        bits.push(`${s.fps || 0} fps`);
+        setLink('ok', bits.join(' · '));
+      }
+      $('#saying').textContent = state && state.saying ? '“' + state.saying + '”' : '';
+    })
+    .catch(e => { if (e !== 0) setLink('bad', 'cannot reach the Mac. Is this phone on the SightLines Wi-Fi?'); });
+}
+function setLink(kind, text) { $('#dot').className = 'dot ' + (kind === 'ok' ? 'ok' : kind === 'warn' ? 'warn' : ''); $('#line').textContent = text; }
+
+function askPin(msg) {
+  PIN = '';
+  try { localStorage.removeItem('sightlines-remote-pin'); } catch (e) {}
+  $('#gate').classList.remove('hidden');
+  $('#gate-err').textContent = msg || '';
+}
+$('#gate-go').onclick = () => {
+  PIN = $('#pin').value.trim();
+  try { localStorage.setItem('sightlines-remote-pin', PIN); } catch (e) {}
+  $('#gate-err').textContent = '';
+  poll();
+};
+$('#pin').addEventListener('keydown', e => { if (e.key === 'Enter') $('#gate-go').click(); });
+
+// ---------------------------------------------------------- showing values
+function bind(key, fn) { (binds[key] = binds[key] || []).push(fn); }
+function show(key) { if (config && binds[key]) for (const fn of binds[key]) fn(config[key]); }
+function showAll() {
+  if (!config) return;
+  for (const k in binds) show(k);
+  document.querySelectorAll('.views button').forEach(b => b.classList.toggle('on', state && b.dataset.key === state.view));
+}
+const decimals = step => String(step).includes('.') ? String(step).split('.')[1].length : 0;
+
+// ---------------------------------------------------------- controls
+function toggleRow(key, label) {
+  const inp = h('input', { type: 'checkbox', onchange: () => set(key, inp.checked) });
+  bind(key, v => { inp.checked = !!v; });
+  return h('div', { class: 'row' }, h('label', { text: label }), h('label', { class: 'switch' }, inp, h('i')));
+}
+function rangeRow(key, label, min, max, step) {
+  const val = h('span', { class: 'val' });
+  const inp = h('input', { type: 'range', min, max, step });
+  let last = 0, timer = null;
+  const fmt = v => Number(v).toFixed(decimals(step));
+  // while sliding, send about ten times a second, and always the final value
+  inp.addEventListener('input', () => {
+    val.textContent = fmt(inp.value);
+    touched[key] = Date.now();
+    clearTimeout(timer);
+    const now = Date.now();
+    if (now - last > 90) { last = now; set(key, Number(inp.value)); }
+    else timer = setTimeout(() => set(key, Number(inp.value)), 100);
+  });
+  const nudge = dir => {
+    const v = Math.min(max, Math.max(min, Number(fmt(Number(config ? config[key] : inp.value) + dir * step))));
+    inp.value = v; val.textContent = fmt(v); set(key, v);
+  };
+  bind(key, v => { if (!(touched[key] && Date.now() - touched[key] < 1500)) inp.value = v; val.textContent = fmt(v); });
+  return h('div', { class: 'row range' }, h('label', { text: label }), val,
+    h('div', { class: 'ctl' }, h('button', { class: 'step', onclick: () => nudge(-1), text: '−' }), inp, h('button', { class: 'step', onclick: () => nudge(1), text: '+' })));
+}
+function selectRow(key, label, options) {
+  const sel = h('select', { onchange: () => set(key, typeof (config && config[key]) === 'number' ? Number(sel.value) : sel.value) });
+  for (const [v, t] of options) sel.append(h('option', { value: v, text: t }));
+  bind(key, v => { sel.value = v; });
+  return h('div', { class: 'row' }, h('label', { text: label }), sel);
+}
+function segRow(key, options) {
+  const wrap = h('div', { class: 'seg' });
+  for (const [v, t] of options) wrap.append(h('button', { 'data-v': v, onclick: () => set(key, v), text: t }));
+  bind(key, v => wrap.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === String(v))));
+  return wrap;
+}
+function textRow(key, label) {
+  const inp = h('input', { type: 'text', onchange: () => set(key, inp.value) });
+  bind(key, v => { if (document.activeElement !== inp) inp.value = v; });
+  return h('div', { class: 'row' }, h('label', { text: label }), inp);
+}
+function colorRow(key, label) {
+  const inp = h('input', { type: 'color', oninput: () => set(key, inp.value) });
+  bind(key, v => { inp.value = v; });
+  return h('div', { class: 'row' }, h('label', { text: label }), inp);
+}
+// the footer text: typed here, sent when you tap set (or press return)
+function footerText() {
+  const inp = h('input', { type: 'text', style: 'flex:1;max-width:none', placeholder: 'footer text' });
+  const go = () => { set('FOOTER_TEXT', inp.value); inp.blur(); };
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  bind('FOOTER_TEXT', v => { if (document.activeElement !== inp) inp.value = v; });
+  return h('div', { class: 'row' }, inp, h('button', { class: 'btn', onclick: go, text: 'set' }));
+}
+// six places for the footer: the top and bottom corners and the middle of each edge
+function footerPlaces() {
+  const g = h('div', { class: 'grid9' });
+  const spots = [['top left', 'top left'], ['top centre', 'top middle'], ['top right', 'top right'],
+                 ['bottom left', 'bottom left'], ['bottom centre', 'bottom middle'], ['bottom right', 'bottom right']];
+  for (const [v, t] of spots) g.append(h('button', { 'data-v': v, onclick: () => set('FOOTER_POS', v), text: t }));
+  const norm = v => { v = String(v); return /^(top|bottom)/.test(v) ? v : 'bottom ' + v; };   // older settings: left, centre or right
+  bind('FOOTER_POS', v => g.querySelectorAll('button').forEach(b => {
+    const on = b.dataset.v === norm(v);
+    b.style.background = on ? '#fff' : ''; b.style.color = on ? '#000' : '';
+  }));
+  return g;
+}
+function chip(key, label) {
+  const b = h('button', { class: 'chip', onclick: () => set(key, !(config && config[key])), text: label });
+  bind(key, v => b.classList.toggle('on', !!v));
+  return b;
+}
+function button(label, fn, cls = 'btn') { return h('button', { class: cls, onclick: fn, text: label }); }
+// a button that has to be tapped twice, for things that cannot be undone from here
+function armed(label, fn) {
+  const b = h('button', { class: 'btn danger', text: label });
+  let t = null;
+  b.onclick = () => {
+    if (b.classList.contains('armed')) { clearTimeout(t); b.classList.remove('armed'); b.textContent = label; fn(); return; }
+    b.classList.add('armed'); b.textContent = 'tap again to ' + label;
+    t = setTimeout(() => { b.classList.remove('armed'); b.textContent = label; }, 3000);
+  };
+  return b;
+}
+function section(title, open, ...kids) {
+  const d = h('details', {}, h('summary', { text: title }), h('div', { class: 'body' }, ...kids));
+  if (open) d.open = true;
+  return d;
+}
+const sub = t => h('div', { class: 'sub', text: t });
+const note = t => h('div', { class: 'note', text: t });
+
+// ---------------------------------------------------------- the page
+function build() {
+  const main = $('#main');
+  const openNow = new Set([...main.querySelectorAll('details')].filter(d => d.open).map(d => d.firstChild.textContent));
+  const wasBuilt = main.childElementCount > 0;
+  main.innerHTML = '';
+  for (const k in binds) delete binds[k];
+  const isOpen = (t, def) => wasBuilt ? openNow.has(t) : def;
+
+  // views
+  const views = (state && state.views) || [];
+  const grid = h('div', { class: 'views' });
+  for (const [k, name] of views) grid.append(h('button', { 'data-key': k, onclick: () => send({ view: k }) }, h('b', { text: k.toUpperCase() }), h('span', { text: name })));
+  // which views auto rotate moves through: lit = in the rotation
+  const inRotation = h('div', { class: 'chips' });
+  for (const [k, name] of views) inRotation.append(chip('ROTATE_' + k.toUpperCase(), `${k.toUpperCase()} ${name}`));
+  main.append(section('Views', isOpen('Views', true), grid,
+    h('div', { class: 'btns' }, chip('AUTO_ROTATE', 'auto rotate'), button('next view', () => send({ action: 'next' }))),
+    rangeRow('ROTATE_SECONDS', 'seconds per view', 5, 300, 1),
+    rangeRow('CROSSFADE_SECONDS', 'crossfade seconds', 0, 30, 0.5),
+    sub('in the rotation (tap to leave a view out)'), inRotation));
+
+  // quick
+  main.append(section('Quick', isOpen('Quick', true),
+    h('div', { class: 'chips' },
+      chip('TEXT_SHOW', 'words'), chip('DATA_SHOW', 'data'), chip('PEOPLE_ONLY', 'only people'), chip('INVERSE', 'inverse'),
+      chip('TRACKING', 'tracking'), chip('MIRROR', 'mirror'), chip('FOOTER_SHOW', 'footer'), chip('SHOW_LABEL', 'view name'),
+      chip('SHOW_SEEN', 'what it sees'), chip('REMOTE_SHOW_LINK', 'link on wall')),
+    sub('colour'),
+    segRow('COLOR_MODE', [['white', 'white'], ['one colour', 'one colour'], ['camera colour', 'camera']]),
+    sub('look'),
+    rangeRow('SCALE', 'scale', 0.5, 2.5, 0.05),
+    rangeRow('LINE_WEIGHT', 'line weight', 0.5, 4, 0.1),
+    rangeRow('OPACITY', 'brightness', 0.1, 1, 0.05),
+    rangeRow('SMOOTHING', 'smoothing', 0, 0.98, 0.01)));
+
+  // camera framing
+  // the step size is this phone's own choice, kept here and never sent to the wall
+  if (!config) config = {};
+  const STEPS = { fine: 0.01, normal: 0.05, big: 0.15 };
+  let stepName = 'normal';
+  try { stepName = localStorage.getItem('sightlines-remote-step') || 'normal'; } catch (e) {}
+  let stepSize = STEPS[stepName] || 0.05;
+  const stepSel = h('div', { class: 'seg' });
+  for (const name of Object.keys(STEPS)) {
+    const b = h('button', { 'data-v': name, text: name });
+    b.onclick = () => {
+      stepName = name; stepSize = STEPS[name];
+      try { localStorage.setItem('sightlines-remote-step', name); } catch (e) {}
+      stepSel.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.v === name));
+    };
+    if (name === stepName) b.classList.add('on');
+    stepSel.append(b);
+  }
+  const move = (key, dir, min, max) => {
+    const v = Math.min(max, Math.max(min, Math.round(((config[key] || 0) + dir * stepSize) * 1000) / 1000));
+    set(key, v);
+  };
+  const zoom = dir => { const z = config.CAM_ZOOM || 1; set('CAM_ZOOM', Math.min(3, Math.max(0.5, Math.round(z * (1 + dir * stepSize * 2) * 1000) / 1000))); };
+  const readout = h('div', { class: 'readout' });
+  const updRead = () => { if (config) readout.textContent = `zoom ${Number(config.CAM_ZOOM).toFixed(2)} · across ${Number(config.CAM_X).toFixed(2)} · down ${Number(config.CAM_Y).toFixed(2)}`; };
+  bind('CAM_ZOOM', updRead); bind('CAM_X', updRead); bind('CAM_Y', updRead);
+  main.append(section('Camera framing', isOpen('Camera framing', false),
+    note('Moves the camera picture on the wall. The camera itself stays put.'),
+    h('div', { class: 'pad' },
+      button('zoom −', () => zoom(-1), 'small'), button('↑', () => move('CAM_Y', -1, -1, 1)), button('zoom +', () => zoom(1), 'small'),
+      button('←', () => move('CAM_X', -1, -1, 1)), button('reset', () => { set('CAM_ZOOM', 1); set('CAM_X', 0); set('CAM_Y', 0); }, 'small'), button('→', () => move('CAM_X', 1, -1, 1)),
+      h('span'), button('↓', () => move('CAM_Y', 1, -1, 1)), h('span')),
+    readout, sub('step'), stepSel,
+    rangeRow('CAM_ZOOM', 'zoom', 0.5, 3, 0.01), rangeRow('CAM_X', 'left / right', -1, 1, 0.01), rangeRow('CAM_Y', 'up / down', -1, 1, 0.01)));
+
+  // words
+  const textGrid = h('div', { class: 'grid9' });
+  const textSpots = [['top left', 0.045, 0.05, 'left'], ['top', 0.5, 0.05, 'centre'], ['top right', 0.955, 0.05, 'right'],
+                     ['left', 0.045, 0.45, 'left'], ['middle', 0.5, 0.45, 'centre'], ['right', 0.955, 0.45, 'right'],
+                     ['bottom left', 0.045, 0.82, 'left'], ['bottom', 0.5, 0.82, 'centre'], ['bottom right', 0.955, 0.82, 'right']];
+  for (const [t, x, y, a] of textSpots) textGrid.append(button(t, () => { set('TEXT_X', x); set('TEXT_Y', y); set('TEXT_ALIGN', a); }, ''));
+  main.append(section('Words', isOpen('Words', false),
+    toggleRow('TEXT_SHOW', 'show words'),
+    rangeRow('TEXT_SIZE', 'text size', 1, 6, 0.1),
+    rangeRow('TEXT_OPACITY', 'text brightness', 0.1, 1, 0.05),
+    rangeRow('PHRASE_MIX', 'whole sentences vs body details', 0, 1, 0.05),
+    note('With tracking off: how often it says a whole sentence about you and the room (“I see you trying to figure me out”), against a body detail (“I see your left hand resting”).'),
+    sub('place'), textGrid,
+    rangeRow('TEXT_X', 'across', 0, 1, 0.005), rangeRow('TEXT_Y', 'down', 0, 1, 0.005),
+    selectRow('TEXT_ALIGN', 'align', [['left', 'left'], ['centre', 'centre'], ['right', 'right']]),
+    sub('timing'),
+    rangeRow('TEXT_TYPE_SPEED', 'letters per second', 3, 60, 1),
+    rangeRow('TEXT_HOLD_SECONDS', 'hold seconds', 0, 20, 0.5),
+    rangeRow('TEXT_FADE_OUT_SECONDS', 'fade out seconds', 0.5, 20, 0.5),
+    rangeRow('TEXT_GAP_SECONDS', 'gap seconds', 0, 20, 0.5)));
+
+  // footer
+  main.append(section('Footer', isOpen('Footer', false),
+    toggleRow('FOOTER_SHOW', 'show footer'),
+    sub('text'), footerText(),
+    sub('position'), footerPlaces(),
+    rangeRow('FOOTER_SIZE', 'text size', 0.5, 5, 0.05),
+    rangeRow('FOOTER_OPACITY', 'brightness', 0.05, 1, 0.05),
+    rangeRow('FOOTER_MARGIN', 'distance from top or bottom', 0, 20, 0.1),
+    rangeRow('FOOTER_SIDE_MARGIN', 'distance from side', 0, 20, 0.1)));
+
+  // data
+  main.append(section('Data', isOpen('Data', false),
+    toggleRow('DATA_SHOW', 'show data'),
+    rangeRow('DATA_SIZE', 'text size', 0.5, 3, 0.05),
+    rangeRow('DATA_OPACITY', 'brightness', 0.1, 1, 0.05),
+    sub('place'),
+    h('div', { class: 'btns' },
+      button('top left', () => { set('DATA_X', 0.03); set('DATA_Y', 0.05); set('DATA_ALIGN', 'left'); }),
+      button('top right', () => { set('DATA_X', 0.97); set('DATA_Y', 0.05); set('DATA_ALIGN', 'right'); })),
+    rangeRow('DATA_X', 'across', 0, 1, 0.005), rangeRow('DATA_Y', 'down', 0, 1, 0.005)));
+
+  // the wall and the Mac
+  main.append(section('Wall and Mac', isOpen('Wall and Mac', false),
+    sub('the picture'),
+    h('div', { class: 'btns' },
+      button('relearn empty room', () => send({ action: 'relearn' })),
+      button('restart tracking', () => send({ action: 'retrack' })),
+      button('reload wall', () => send({ action: 'reload' }))),
+    note('Relearn the empty room with nobody in front of the camera.'),
+    sub('the wall app'),
+    h('div', { class: 'btns' },
+      button('start wall', () => send({ system: 'wall_start' })),
+      button('restart wall', () => send({ system: 'wall_restart' })),
+      armed('stop wall', () => send({ system: 'wall_stop' }))),
+    sub('the Mac'),
+    h('div', { class: 'btns' },
+      armed('restart Mac', () => send({ system: 'restart_mac' })),
+      armed('shut down Mac', () => send({ system: 'shutdown' }))),
+    note('Stopping the wall closes the full screen picture; the remote keeps working, so you can start it again from here.')));
+
+  // everything in the panel, as the wall describes it
+  if (schema) {
+    const all = h('div');
+    let box = null;
+    const skip = new Set(['Mode', 'Files']);
+    let skipping = false;
+    for (const b of schema) {
+      if (b.section) {
+        skipping = skip.has(b.section);
+        if (skipping) continue;
+        box = h('div', { class: 'body' });
+        all.append(h('details', {}, h('summary', { text: b.section }), box));
+        continue;
+      }
+      if (skipping || !box) continue;
+      if (b.type === 'note') box.append(note(b.text));
+      else if (b.type === 'subhead') box.append(sub(b.text));
+      else if (b.type === 'buttons') box.append(h('div', { class: 'btns' }, ...b.items.map(it => button(it.label, () => send({ button: it.label })))));
+      else if (b.type === 'toggle') box.append(toggleRow(b.key, b.label));
+      else if (b.type === 'range') box.append(rangeRow(b.key, b.label, b.min, b.max, b.step));
+      else if (b.type === 'select') box.append(selectRow(b.key, b.label, b.options));
+      else if (b.type === 'text') box.append(textRow(b.key, b.label));
+      else if (b.type === 'color') box.append(colorRow(b.key, b.label));
+    }
+    const d = section('Every setting', isOpen('Every setting', false), note('The same settings as the panel on the wall (S).'), all);
+    main.append(d);
+  }
+  showAll();
+}
+
+// ---------------------------------------------------------- start
+if (PIN) poll(); else askPin('');
+setInterval(poll, 800);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+</script>
+</body>
+</html>

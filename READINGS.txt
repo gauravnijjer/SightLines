@@ -1,0 +1,493 @@
+SIGHTLINES: WHAT THE MACHINE CAN READ
+135 readings, each with its own wording. Words in [brackets] change with what it sees.
+"Left" and "right" are always the visitor's own.
+A reading has to hold for a moment before it counts, so passing movements are ignored,
+and each one waits before it can be said again. The most important reading is said first.
+To change the wording, edit the say: [...] lists in index.html (search for the reading's name).
+
+
+THE ROOM: arriving, leaving, groups, walking past (36)
+-------------------------------------------------
+
+arrive_after_wait
+    I see you. I have been waiting.
+    I see you. I was waiting to see someone.
+
+arrive
+    I see you arriving.
+    I see someone new.
+
+arrive_from_left
+    I see you coming in from your left.
+
+arrive_from_right
+    I see you coming in from your right.
+
+return
+    I see you coming back.
+    I see you have returned.
+
+join
+    I see someone joining you.
+    I see one more of you.
+
+pair
+    I see two of you now.
+
+three
+    I see three of you now.
+
+crowd
+    I see a small crowd gathering.
+    I see so many of you.
+
+one_leaves
+    I see one of you leaving.
+
+alone_again
+    I see you alone again.
+    I see only you now.
+
+leave
+    I see you leaving.
+    I see the space where you were.
+
+leave_soon
+    I see you leaving so soon.
+
+leave_after_stay
+    I see you leaving, after staying a while.
+
+walk_past
+    I see you walking past me, but you don't stop.
+    I see you passing by without stopping.
+
+crossing
+    I see your paths crossing.
+
+two_close
+    I see you standing close together.
+
+two_apart
+    I see you keeping your distance from each other.
+
+group_standing
+    I see [three] of you standing.
+    I see [three] of you standing still.
+
+group_front
+    I see [three] of you standing in front of me.
+
+group_facing
+    I see [three] of you facing me.
+    I see [three] of you, [both / all] looking my way.
+
+group_moving
+    I see [three] of you moving through the room.
+
+group_mixed
+    I see one of you standing still while the other moves.
+
+group_hands_up
+    I see [three] of you with your hands raised.
+
+group_backs
+    I see [three] of you with your backs to me.
+    I see [both / all] of you turned away from me.
+
+group_one_behind
+    I see one of you standing behind the other.
+
+group_one_closer
+    I see one of you much closer to me than the rest.
+
+group_side_by_side
+    I see you standing side by side.
+
+group_either_side
+    I see one of you on each side of me.
+
+look_each_other
+    I see you turning to look at each other.
+    I see you looking at each other.
+
+one_watches
+    I see one of you watching the other.
+
+both_turn_same
+    I see you both turn to look at the same thing.
+
+mirroring
+    I see you mirroring each other.
+    I see you standing the same way, like a reflection.
+
+heads_close
+    I see your heads close together.
+    I see you leaning in to each other.
+
+drawing_closer
+    I see you drawing closer together.
+
+drifting_apart
+    I see you drifting apart.
+
+
+THE PERSON AND ME: where they stand and how they move through the room (18)
+----------------------------------------------------------------------
+
+stop_front
+    I see you stopping in front of me.
+    I see you stop.
+
+stand_front
+    I see you standing in front of me.
+
+walk_toward
+    I see you walking toward me.
+    I see you coming closer.
+
+walk_away
+    I see you walking away from me.
+    I see you moving back, away from me.
+
+step_closer
+    I see you stepping closer.
+
+step_back
+    I see you stepping back.
+
+move_left
+    I see you moving to your left.
+    I see your body drifting to your left.
+
+move_right
+    I see you moving to your right.
+    I see your body drifting to your right.
+
+pacing
+    I see you pacing back and forth.
+
+stay_30
+    I see you staying with me.
+    I see you are still here.
+
+stay_60
+    I see you have been here a whole minute.
+
+stay_120
+    I see you are still with me, after two minutes.
+
+very_close
+    I see you very close to me.
+    I see you filling my sight.
+
+far_back
+    I see you far away, at the back.
+
+at_edge
+    I see you at the edge of my sight.
+
+half_out
+    I see only half of you.
+
+full_body
+    I see all of you, from your head to your feet.
+
+waist_up
+    I see you from the waist up.
+
+
+THE VISIT SO FAR (5)
+-------------------------------------------------
+
+mem_stiller
+    I see you more still now than when you arrived.
+
+mem_closer
+    I see you standing closer to me than when you arrived.
+
+mem_further
+    I see you further from me than when you arrived.
+
+mem_hand_still_left
+    I see your left hand has not moved for a whole minute.
+
+mem_hand_still_right
+    I see your right hand has not moved for a whole minute.
+
+
+THE HEAD (8)
+------------------------------------------
+
+nod
+    I see you nodding.
+    I see you nodding, as if you agree.
+
+shake
+    I see you shaking your head.
+
+tilt_left
+    I see your head tilting to your left.
+    I see your head leaning gently to one side.
+
+turn_head_left
+    I see your head turning to your left.
+    I see you looking to your left.
+
+tilt_right
+    I see your head tilting to your right.
+    I see your head leaning gently to one side.
+
+turn_head_right
+    I see your head turning to your right.
+    I see you looking to your right.
+
+look_up
+    I see you looking up.
+    I see your face lifting toward the ceiling.
+
+look_down
+    I see you looking down.
+    I see your eyes lowering to the floor.
+
+
+ARMS AND HANDS (41)
+--------------
+
+lift_left
+    I see your left hand [lifting / lifting slowly / rising into my sight].
+
+lower_left
+    I see your left hand [lifting / lifting slowly / rising into my sight].
+
+above_head_left
+    I see your left hand above your head.
+    I see your left hand reaching up.
+
+touch_face_left
+    I see your left hand touching your face.
+    I see your left hand near your face.
+
+hand_chest_left
+    I see your left hand on your chest.
+
+hand_hip_left
+    I see your left hand resting on your hip.
+
+hand_shoulder_left
+    I see your left hand on your right shoulder.
+
+point_side_left
+    I see you pointing to your left.
+    I see your left arm reaching out to the side.
+
+wave_left
+    I see your left hand waving at me.
+    I see you waving with your left hand.
+
+lift_right
+    I see your right hand [lifting / lifting slowly / rising into my sight].
+
+lower_right
+    I see your right hand [lifting / lifting slowly / rising into my sight].
+
+above_head_right
+    I see your right hand above your head.
+    I see your right hand reaching up.
+
+touch_face_right
+    I see your right hand touching your face.
+    I see your right hand near your face.
+
+hand_chest_right
+    I see your right hand on your chest.
+
+hand_hip_right
+    I see your right hand resting on your hip.
+
+hand_shoulder_right
+    I see your right hand on your left shoulder.
+
+point_side_right
+    I see you pointing to your right.
+    I see your right arm reaching out to the side.
+
+wave_right
+    I see your right hand waving at me.
+    I see you waving with your right hand.
+
+both_up
+    I see both your hands raised.
+
+both_above_head
+    I see both your arms above your head.
+
+stretch
+    I see you stretching.
+    I see you stretching your arms up and out.
+
+wave_both
+    I see both your hands waving.
+    I see you waving at me with both hands.
+
+hand_mouth
+    I see your hand at your mouth.
+    I see you covering your mouth.
+
+hand_head
+    I see your hand resting on your head.
+
+cover_eyes
+    I see you covering your eyes.
+    I see your hands over your eyes.
+
+face_in_hands
+    I see your face resting in your hands.
+
+hands_hips
+    I see your hands on your hips.
+
+arms_crossed
+    I see your arms crossed.
+    I see your arms folded.
+
+self_hug
+    I see you holding yourself.
+    I see your arms wrapped around you.
+
+hands_together
+    I see your hands meeting.
+    I see your hands coming together.
+
+prayer
+    I see your hands pressed together, held still.
+
+rub_hands
+    I see you rubbing your hands together.
+
+clap
+    I see you clapping.
+    I see you clapping. For me?
+
+arms_wide
+    I see your arms stretched out wide.
+    I see your arms open, as if to hold the room.
+
+point_me
+    I see you pointing at me.
+
+reach_me
+    I see you reaching toward me.
+
+hands_behind_back
+    I see your hands hidden behind your back.
+
+hands_behind_head
+    I see your hands behind your head.
+
+scratch_head
+    I see you scratching your head.
+
+photo
+    I see you taking a picture of me.
+    I see you holding something up to me. A phone, perhaps.
+
+phone
+    I see you looking down at your phone.
+    I see your attention in your hands, somewhere else.
+
+
+THE WHOLE BODY (27)
+--------------
+
+still
+    I see you standing very still.
+    I see you holding still.
+
+sway
+    I see you swaying gently.
+
+dance
+    I see you dancing.
+    I see your whole body moving to something I cannot hear.
+
+bend
+    I see you bending forward.
+    I see you bending down.
+
+crouch
+    I see you crouching down.
+    I see you lowering yourself.
+
+rise
+    I see you rising again.
+    I see you straightening up.
+
+jump
+    I see you jumping.
+    I see you leave the ground, for a moment.
+
+lean_left
+    I see you leaning to your left.
+
+lean_right
+    I see you leaning to your right.
+
+lean_forward
+    I see you leaning toward me.
+
+lean_back
+    I see you leaning back, away from me.
+
+turn_body_left
+    I see you turning your body to your left.
+
+turn_body_right
+    I see you turning your body to your right.
+
+side_on
+    I see you standing side on to me.
+    I see your profile.
+
+back_turned
+    I see your back.
+    I see you turning away from me.
+
+turn_back
+    I see you turning back to me.
+
+turn_around
+    I see you turning all the way around.
+
+facing
+    I see you facing me.
+
+knee_left
+    I see you lifting your left knee.
+
+one_leg_right
+    I see you balancing on your right leg.
+
+knee_right
+    I see you lifting your right knee.
+
+one_leg_left
+    I see you balancing on your left leg.
+
+feet_wide
+    I see your feet planted wide apart.
+
+feet_together
+    I see your feet close together.
+
+shrug
+    I see you shrugging.
+    I see your shoulders rising.
+
+shoulders_drop
+    I see your shoulders relaxing.
+    I see your shoulders dropping, as if you let something go.
+
+fidget
+    I see your hands restless.
+    I see your fingers fidgeting.

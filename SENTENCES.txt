@@ -1,0 +1,158 @@
+SightLines: the whole sentences, for brightness only (tracking off)
+
+Each group is chosen by what the brightness shows. About 6 in 10 sentences come from here, the rest are body details
+("I see your left hand resting"). Change the share on the phone: Words > whole sentences vs body details.
+
+ANY TIME (46)
+  I see you thinking about something.
+  I see you trying to figure me out.
+  I see you trying to understand how I work.
+  I see you wondering if I can really see you.
+  I see you testing me.
+  I see you looking for the camera.
+  I see you found the camera.
+  I see you deciding whether to stay.
+  I see you reading these words.
+  I see you reading this sentence.
+  I see you waiting for me to say something about you.
+  I see you checking if I am right.
+  I see you pretending not to notice me.
+  I see you noticing me.
+  I see you looking for yourself on the wall.
+  I see you finding yourself on the wall.
+  I see you making up your mind about me.
+  I see you trying to catch me out.
+  I see you trying to trick me.
+  I see you wondering what I will say next.
+  I see you remembering something.
+  I see you thinking of someone.
+  I see you taking me in.
+  I see you taking your time.
+  I see you being curious.
+  I see you being careful with me.
+  I see you wondering where your picture goes.
+  I see you wondering if I keep you. I let you go.
+  I see you asking yourself what I am.
+  I see you looking past me.
+  I see you looking right through me.
+  I see you looking for the trick.
+  I see you hoping I notice you.
+  I see you wanting to be seen.
+  I see you holding a thought.
+  I see you letting a thought go.
+  I see you about to ask someone what this is.
+  I see you about to take a picture of me.
+  I see you choosing your words.
+  I see you trying a new pose for me.
+  I see you performing for me.
+  I see you thinking I cannot see you.
+  I see you wondering who made me.
+  I see you deciding what I am looking at.
+  I see you trying to read my mind.
+  I see you guessing what I see.
+
+ONE PERSON (10)
+  I see you on your own.
+  I see you alone with me.
+  I see just you.
+  I see only you right now.
+  I see you have come by yourself.
+  I see you and the room around you.
+  I see you have all of my attention.
+  I see you standing where everyone stands.
+  I see you taking the space in front of me.
+  I see you keeping me company.
+
+TWO OR MORE PEOPLE (20)
+  I see you standing with someone you do not know.
+  I see you standing next to a stranger.
+  I see you with someone you came with.
+  I see you sharing me with others.
+  I see you making room for someone.
+  I see you whispering about me.
+  I see you pointing me out to a friend.
+  I see you showing me to someone.
+  I see you and the people beside you.
+  I see you leaning toward each other.
+  I see some of you looking at me, and some of you looking at each other.
+  I see you waiting for your turn.
+  I see you letting someone go first.
+  I see you standing close to people you have never met.
+  I see you deciding who gets to stand in front.
+  I see you standing in someone else’s way.
+  I see you arriving together.
+  I see you talking about me.
+  I see you laughing together.
+  I see you finding a friend among the others.
+
+A CROWD (five or more, or half the picture covered) (10)
+  I see so many of you at once.
+  I see a crowd, and you inside it.
+  I see you trying to stand out from everyone else.
+  I see your light mixing with everyone else’s.
+  I see too many of you to count. I keep counting.
+  I see you squeezing in.
+  I see you somewhere in the middle.
+  I see you at the edge of the crowd.
+  I see you all becoming one shape.
+  I see you losing your friend in the crowd.
+
+MOVEMENT (14)
+  I see you walking past me.
+  I see you passing through.
+  I see you on your way somewhere else.
+  I see you slowing down.
+  I see you in a hurry.
+  I see you moving to see how I move.
+  I see you moving, and me following.
+  I see you dancing a little.
+  I see you trying to move faster than me.
+  I see you crossing from one side to the other.
+  I see you coming back.
+  I see you changing your place.
+  I see you testing how fast I can follow.
+  I see you stepping in and out of my sight.
+
+STILLNESS (10)
+  I see you standing very still.
+  I see you holding still for me.
+  I see you waiting for something to happen.
+  I see you letting me look.
+  I see you staying.
+  I see you settling in.
+  I see you watching me watch you.
+  I see you holding your breath.
+  I see you standing like a picture.
+  I see you giving me time to see you.
+
+STAYING MORE THAN HALF A MINUTE (8)
+  I see you have been here a while.
+  I see you are still here.
+  I see you staying longer than most.
+  I see you getting used to me.
+  I see you becoming familiar.
+  I see you have stopped worrying about me.
+  I see you know me a little better now.
+  I see you taking all the time you need.
+
+CLOSE TO THE CAMERA (under 1.3 m) (5)
+  I see you very close to me.
+  I see you coming closer to look.
+  I see you leaning in to see how I work.
+  I see you looking for the lens.
+  I see you filling my sight.
+
+FAR FROM THE CAMERA (over 3.5 m) (5)
+  I see you from far away.
+  I see you keeping your distance.
+  I see you watching from the back.
+  I see you deciding whether to come closer.
+  I see you small in my sight.
+
+BRIGHT CLOTHES (2)
+  I see you wearing something that catches the light.
+  I see you bright against the room.
+
+DARK CLOTHES (2)
+  I see you dark against the light.
+  I see you wearing dark clothes, almost hiding from me.
